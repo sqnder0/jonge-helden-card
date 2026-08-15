@@ -25,7 +25,35 @@ npm start
 Open <http://localhost:3000> voor het kaarthouder-scherm en
 <http://localhost:3000/admin> voor het beheerpaneel.
 
-## Deployen met Dokploy
+## Deployen met Nixpacks
+
+Dit project bevat een `nixpacks.toml`, waardoor elk platform dat
+[Nixpacks](https://nixpacks.com) gebruikt als build-methode (Railway,
+Coolify, Dokploy, Render, enz.) het zonder verdere configuratie kan bouwen
+en starten — een Dockerfile is daarvoor niet nodig.
+
+1. Zet dit project in een git-repository en koppel 'm aan het platform naar
+   keuze, met **Nixpacks** als builder (vaak de standaard bij "deploy from
+   repo").
+2. Zet dezelfde environment variabelen als in `.env.example`:
+   - `SESSION_SECRET` — een lange random string
+   - `VIEW_PIN` — de startpincode (bijv. `1234`)
+   - `ADMIN_PASSWORD` — het startwachtwoord voor `/admin`
+   - `STARTING_BALANCE` — optioneel startsaldo
+   - `NODE_ENV=production` (zorgt dat sessie-cookies "secure" zijn achter HTTPS)
+3. Koppel een persistent volume/disk aan het pad in `DB_PATH` (standaard
+   `./data/kampkaart.json` binnen de app), en zet `DB_PATH` naar een pad op
+   dat volume, bijv. `/data/kampkaart.json`. Zonder persistente opslag gaat
+   het saldo verloren bij elke herdeploy.
+4. Het platform herkent automatisch de `npm start` (`node server.js`) en de
+   `PORT` environment variabele die het zelf meegeeft.
+5. Koppel een domein met automatisch HTTPS. Deploy, en test daarna `/` en
+   `/admin`.
+
+Wijzig na de eerste deploy meteen de pincode en het beheerderswachtwoord via
+het beheerpaneel — zie de opmerking hieronder bij Dokploy.
+
+## Deployen met Dokploy (Docker Compose)
 
 1. Zet dit project in een git-repository (GitHub/GitLab/eigen Git-server) —
    Dokploy deployt vanaf een repo.
