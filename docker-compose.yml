@@ -1,0 +1,19 @@
+services:
+  kampkaart:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DB_PATH=/app/data/kampkaart.json
+      - SESSION_SECRET=${SESSION_SECRET}
+      - VIEW_PIN=${VIEW_PIN}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - STARTING_BALANCE=${STARTING_BALANCE}
+    volumes:
+      - kampkaart_data:/app/data
+
+volumes:
+  kampkaart_data:

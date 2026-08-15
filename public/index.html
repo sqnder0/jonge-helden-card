@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#0b0f19" />
+    <title>JH Visa</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="pin-screen" class="screen">
+      <h1>Jonge Helden Visa</h1>
+      <p class="subtitle">Voer je pincode in</p>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="error-message" id="pin-error"></div>
+      <div class="pinpad">
+        <button data-digit="1">1</button>
+        <button data-digit="2">2</button>
+        <button data-digit="3">3</button>
+        <button data-digit="4">4</button>
+        <button data-digit="5">5</button>
+        <button data-digit="6">6</button>
+        <button data-digit="7">7</button>
+        <button data-digit="8">8</button>
+        <button data-digit="9">9</button>
+        <button class="empty"></button>
+        <button data-digit="0">0</button>
+        <button id="pin-backspace">⌫</button>
+      </div>
+    </div>
+
+    <div id="overview-screen" class="screen hidden">
+      <h1>Jonge helden Visa</h1>
+      <div class="creditcard">
+        <div class="card-shine"></div>
+        <div class="card-top">
+          <span class="card-bank">Jonge Helden</span>
+          <span class="card-contactless" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M11.5 6a9 9 0 0 1 0 12" />
+              <path d="M14.5 3.5a13 13 0 0 1 0 17" />
+            </svg>
+          </span>
+        </div>
+        <div class="card-chip" aria-hidden="true"></div>
+        <div class="card-label">Saldo</div>
+        <div class="balance" id="balance">€0,00</div>
+        <div class="card-number">5241&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;0042</div>
+        <div class="card-bottom">
+          <div class="card-holder">
+            <span class="card-caption">Kaarthouder</span>
+            <span class="card-name">Jonge Held</span>
+          </div>
+          <div class="card-expiry">
+            <span class="card-caption">Geldig tot</span>
+            <span class="card-name">08/28</span>
+          </div>
+          <span class="card-brand">VISA</span>
+        </div>
+      </div>
+      <p class="section-title">Transacties</p>
+      <div class="tx-list" id="tx-list"></div>
+      <button class="link" id="logout-btn">Uitloggen</button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

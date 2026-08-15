@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="theme-color" content="#0b0f19" />
+<title>Kampkaart – Beheer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-screen" class="screen">
+  <h1>🔐 Kampkaart Beheer</h1>
+  <p class="subtitle">Log in als beheerder</p>
+  <div class="card-panel">
+    <label>Wachtwoord
+      <input type="password" id="admin-password" autocomplete="current-password" />
+    </label>
+    <div class="error-message" id="login-error"></div>
+    <button class="btn btn-primary" id="login-btn">Inloggen</button>
+  </div>
+</div>
+
+<div id="admin-screen" class="screen hidden">
+  <div class="topbar">
+    <h1>💳 Kampkaart Beheer</h1>
+    <button class="link" id="logout-btn">Uitloggen</button>
+  </div>
+
+  <div class="creditcard">
+    <div class="label">Saldo</div>
+    <div class="balance" id="balance">€0,00</div>
+    <div class="cardname">
+      <span>Kampkaart</span>
+      <span class="chip">📶</span>
+    </div>
+  </div>
+
+  <p class="section-title">Wisselkantoor</p>
+  <div class="quick-actions">
+    <button class="btn btn-storting" id="quick-storting">⬆️ Storting</button>
+    <button class="btn btn-afhaling" id="quick-afhaling">⬇️ Afhaling</button>
+  </div>
+
+  <div id="wisselkantoor-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2 id="wisselkantoor-title">Wisselkantoor</h2>
+      <label>Bedrag (€)
+        <input type="number" id="wisselkantoor-amount" step="0.01" min="0" placeholder="0,00" autofocus />
+      </label>
+      <div class="error-message" id="wisselkantoor-error"></div>
+      <div class="quick-actions">
+        <button class="btn btn-secondary" id="wisselkantoor-cancel">Annuleren</button>
+        <button class="btn btn-primary" id="wisselkantoor-confirm">Bevestigen</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Nieuwe transactie</p>
+  <div class="card-panel">
+    <label>Omschrijving
+      <input type="text" id="tx-desc" placeholder="Bijv. Snoepwinkel" />
+    </label>
+    <label>Bedrag (€)
+      <input type="number" id="tx-amount" step="0.01" min="0" placeholder="0,00" />
+    </label>
+    <label>Type
+      <select id="tx-type">
+        <option value="storting">Storting (geld erop)</option>
+        <option value="afhaling">Afhaling (geld eraf)</option>
+        <option value="aankoop">Aankoop</option>
+        <option value="correctie">Correctie</option>
+        <option value="overig">Overig</option>
+      </select>
+    </label>
+    <label>Richting
+      <select id="tx-direction">
+        <option value="plus">Bijschrijven (+)</option>
+        <option value="min">Afschrijven (-)</option>
+      </select>
+    </label>
+    <div class="error-message" id="tx-error"></div>
+    <button class="btn btn-primary" id="tx-submit">Transactie toevoegen</button>
+  </div>
+
+  <p class="section-title">Transacties</p>
+  <div class="tx-list" id="tx-list"></div>
+
+  <p class="section-title">Instellingen</p>
+  <div class="card-panel">
+    <label>Nieuwe pincode (4 cijfers)
+      <input type="text" id="new-pin" inputmode="numeric" maxlength="4" placeholder="1234" />
+    </label>
+    <button class="btn btn-secondary" id="pin-submit">Pincode wijzigen</button>
+    <div class="error-message" id="pin-settings-error"></div>
+  </div>
+  <div class="card-panel">
+    <label>Nieuw beheerderswachtwoord
+      <input type="password" id="new-password" placeholder="Minstens 6 tekens" />
+    </label>
+    <button class="btn btn-secondary" id="password-submit">Wachtwoord wijzigen</button>
+    <div class="error-message" id="password-settings-error"></div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
